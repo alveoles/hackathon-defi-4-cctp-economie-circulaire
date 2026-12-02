@@ -1,0 +1,78 @@
+{
+  "contract_version": "0.1",
+  "source": {
+    "fichier": "export_fictif.csv",
+    "feuille": "Export"
+  },
+  "index_clauses": "clauses_index.example.json",
+  "genere_le": "2026-12-02T11:45:00+04:00",
+  "propositions": [
+    {
+      "ligne_excel": 2,
+      "collecteur": "Réemploi Matériaux Fictifs SCOP",
+      "flux": "Brique",
+      "lot": "Déconstruction",
+      "strategie": "reemploi",
+      "clause_id": "eko-cctp-deconstruction-depose-soignee",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l'entreprise > Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "justification": "Flux « Brique » (PEM Briques, couvert par « Tous PEM »), stratégie réemploi et lot Déconstruction : passage « Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés » de la fiche « Éléments à destination du CCTP - Marché de travaux - Déconstruction », pour la dépose.",
+      "a_verifier": [
+        "« Réemploi Matériaux Fictifs SCOP » est un collecteur candidat : son nom ne suffit pas à établir le traitement prévu.",
+        "Le collecteur est marqué « Favori » : cela ne vaut pas validation de la stratégie.",
+        "Un passage plus spécifique existe (eko-briques-depose-selective, fiche « Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux ») : à comparer."
+      ],
+      "alertes_territoriales": [
+        "Plaine Commune (contexte de la fiche) : Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+      ],
+      "statut": "validee",
+      "motif": null,
+      "texte_source": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des éléments suivants : [PEM à déposer], situés [localisation], en vue de leur réemploi. Elle assure leur conditionnement et leur stockage protégé dans [zone de stockage]. La dépose n'intervient qu'après prise en compte des repérages suivants : [référence des repérages amiante / plomb].",
+      "texte_prerempli": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des éléments suivants : environ 4 000 briques pleines, situés dans les murs de refend du rez-de-chaussée, en vue de leur réemploi. Elle assure leur conditionnement et leur stockage protégé dans le local couvert B. La dépose n'intervient qu'après prise en compte des repérages suivants : repérage amiante avant travaux réf. RAT-FICTIF-01.",
+      "trous_restants": [],
+      "texte_adapte": null,
+      "decision_redacteur": {
+        "decision": "validee",
+        "motif": "Paramètres du chantier complétés ; texte pré-rempli validé sans retouche.",
+        "date": "2026-12-02T11:40:00+04:00"
+      },
+      "candidats_alternatifs": [
+        "eko-briques-depose-selective",
+        "eko-briques-conditionnement-stockage"
+      ],
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "ligne_excel": 3,
+      "collecteur": "Concassage Imaginaire SAS",
+      "flux": "Béton",
+      "lot": "Déconstruction",
+      "strategie": null,
+      "clause_id": null,
+      "fiche_titre": null,
+      "rubrique": null,
+      "url": null,
+      "date_consultation": null,
+      "justification": "Aucun passage retenu : la stratégie reste à préciser par le rédacteur pour choisir la clause applicable à « Béton ».",
+      "a_verifier": [
+        "Préciser la stratégie (réemploi, reconditionnement ou gestion des déchets).",
+        "« Concassage Imaginaire SAS » est un collecteur candidat : son nom ne suffit pas à établir le traitement prévu."
+      ],
+      "alertes_territoriales": [],
+      "statut": "en_attente",
+      "motif": "Stratégie non précisée par le rédacteur — voir ligne 3 de l'export",
+      "texte_source": null,
+      "texte_prerempli": null,
+      "trous_restants": [],
+      "texte_adapte": null,
+      "decision_redacteur": null,
+      "candidats_alternatifs": [
+        "eko-cctp-deconstruction-depose-soignee",
+        "eko-beton-granulats-type1"
+      ],
+      "categorie_tri": "fraction_minerale"
+    }
+  ]
+}

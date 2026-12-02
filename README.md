@@ -39,3 +39,49 @@ Le sujet complet : [`sujet/SUJET.md`](sujet/SUJET.md) ([PDF](sujet/SUJET.pdf)).
 
 1. Cliquer sur **Use this template** pour créer le repo de votre équipe
 2. Travailler en branches + Pull Requests, rien en direct sur `main`
+
+## Organisation de l'équipe
+
+Toute la documentation de travail est dans [`docs/`](docs/) :
+
+- [`docs/TASKS.md`](docs/TASKS.md) : répartition P1 / P2 / P3, tâches, jalons, définition de « fini »
+- [`docs/CONTRACTS.md`](docs/CONTRACTS.md) : formats de données partagés (**source de vérité**) et correspondance colonnes Excel → champs
+- [`docs/DEMO.md`](docs/DEMO.md) : scénario de démo pas à pas et critère de réussite
+- [`docs/RESOURCES.md`](docs/RESOURCES.md) : inventaire des ressources reçues
+
+Exemples **fictifs** cohérents entre eux : [`examples/`](examples/). Code : [`core/`](core/) (données & moteur), [`clausier/`](clausier/) (index Ekopolis), [`exports/`](exports/) (DOCX & suivi), [`ui/`](ui/) (interface).
+
+## Lancer le projet
+
+Prérequis : Python 3.10 ou plus.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+
+pytest                             # tests de contrat + tests d'acceptation (xfail tant que non implémenté)
+streamlit run ui/app.py            # interface de démonstration
+python -m core.cli --help          # appel sans interface (pour AGYRE)
+```
+
+Appel sans interface sur les exemples fictifs :
+
+```bash
+python -m core.cli \
+  --export examples/export_fictif.csv \
+  --inputs examples/redacteur_inputs.example.json \
+  --index examples/clauses_index.example.json \
+  --pem-table examples/flux_to_pem.example.json \
+  --output out/
+```
+
+Le vrai export AGYRE se place dans `starter-pack/` (ignoré par git) : `--export starter-pack/<fichier>.xlsx`.
+
+| Dossier | Rôle | Responsable |
+|---|---|---|
+| [`core/`](core/) | Import de l'export (`export_reader.py`), moteur `propose_clauses` (`engine.py`), `process` (`pipeline.py`), CLI | P1 |
+| [`clausier/`](clausier/) | Index des passages Ekopolis, table flux → PEM (`clausier/data/`) | P2 |
+| [`exports/`](exports/) | DOCX par lot, suivi CSV | P2 |
+| [`ui/`](ui/) | Interface Streamlit (aucune règle métier) | P3 |
+| [`tests/`](tests/) | Tests de contrat (`examples/`) et d'acceptation par rôle | Tous |
